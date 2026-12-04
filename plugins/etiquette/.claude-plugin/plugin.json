@@ -1,0 +1,9 @@
+{
+  "name": "etiquette",
+  "description": "Steer Bash away with good etiquette.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Mary"
+  },
+  "keywords": ["hook", "bash", "etiquette", "read", "write", "edit"]
+}
