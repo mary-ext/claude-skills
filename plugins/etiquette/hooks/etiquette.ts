@@ -13,7 +13,7 @@ type SimpleCommand = {
 const BYPASS = /^\s*#\s*etiquette:[ \t]*\S/;
 
 // Filters that hide output Claude has not seen yet.
-const PIPE_FILTERS = new Set(['head', 'tail', 'less', 'more', 'grep', 'egrep', 'fgrep', 'rg', 'jq']);
+const PIPE_FILTERS = new Set(['head', 'tail', 'cut', 'less', 'more', 'grep', 'egrep', 'fgrep', 'rg', 'jq']);
 
 // Transparent command wrappers.
 const WRAPPERS = new Set(['sudo', 'command', 'env', 'nice', 'time', 'stdbuf', 'nohup', 'builtin', 'exec']);
@@ -280,7 +280,12 @@ function simpleCommand(tokens: Token[], start: number): SimpleCommand | null {
 			if (!REDIR_OPS.has(tk.value)) break;
 			const target = tokens[j + 1];
 			if (target?.type !== 'word') break;
-			cmd.redirs.push({ op: tk.value, fd: tk.fd, target: target.value, body: target.body });
+			cmd.redirs.push({
+				op: tk.value,
+				fd: tk.fd,
+				target: target.value,
+				body: target.body,
+			});
 			j++;
 			continue;
 		}
@@ -338,7 +343,10 @@ function sedFiles(args: string[]): { inPlace: boolean; files: string[] } {
 		}
 		rest.push(a);
 	}
-	return { inPlace, files: (hasScript ? rest : rest.slice(1)).filter((f) => f !== '-') };
+	return {
+		inPlace,
+		files: (hasScript ? rest : rest.slice(1)).filter((f) => f !== '-'),
+	};
 }
 
 // Split perl's arguments into flags and file operands.
@@ -367,7 +375,10 @@ function perlFiles(args: string[]): { inPlace: boolean; files: string[] } {
 		}
 		rest.push(a);
 	}
-	return { inPlace, files: (hasScript ? rest : rest.slice(1)).filter((f) => f !== '-') };
+	return {
+		inPlace,
+		files: (hasScript ? rest : rest.slice(1)).filter((f) => f !== '-'),
+	};
 }
 
 // Inline Python code, from `-c` or a heredoc.
