@@ -65,7 +65,7 @@ If the task requires orientation first (finding files, seeing what's there), do 
 
 Run oracle in the background and do not pipe it to `head`, `tail` or `grep`.
 
-The oracle explores freely, avoid modifying any files that oracle might touch while it is running.
+The oracle explores freely while it runs, so don't modify any file it might touch until it finishes.
 
 The oracle takes minutes and prints nothing until it finishes, so its output file has no interim
 output to read. Work on something unrelated or end your turn; you'll be notified when it completes.
