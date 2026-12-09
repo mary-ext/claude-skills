@@ -17,12 +17,14 @@ review usually runs before the commit, so a range-only diff often reviews nothin
 When the user names a target — a PR number, branch name, or file path — review that instead. Treat
 the resulting diff as the review scope.
 
-## Phase 2: Launch four review agents in parallel
+## Phase 2: Review from four angles
 
-Use the Agent tool to launch all four agents concurrently in a single message. Pass each agent the
-full diff so it has the complete context, plus one of the four angles below.
+When the diff is sizeable or spans independent areas, use the Agent tool to launch one agent per
+angle below, all four concurrently in a single message, and pass each agent the full diff so it has
+the complete context. For a small diff, work through the four angles yourself: each agent re-reads
+the code it needs, which costs more than it saves on a review that size.
 
-Each agent should report its findings as `file`, `line`, a one-line `summary`, and the concrete cost
+Report each finding as `file`, `line`, a one-line `summary`, and the concrete cost
 — what is duplicated, wasted, or made harder to maintain. Naming the cost keeps findings actionable
 and makes false positives easy to spot in Phase 3.
 
@@ -115,10 +117,10 @@ in one line what it would take; a restructure that size is the user's call to ma
 
 ## Phase 3: Fix issues
 
-The agents explores freely, avoid modifying any files that agents might touch while it is running.
+Agents explore freely while they run, so don't modify any file they might touch until they finish.
 If you have nothing unrelated to work on, end your turn and wait for all agents to complete.
 
-Upon all agents completion, deduplicate findings that point at the same line or mechanism, keeping
+Once all four angles are reviewed, deduplicate findings that point at the same line or mechanism, keeping
 whichever states the cost most concretely. Fix each remaining finding directly.
 
 Skip a finding, noting the skip rather than arguing with it, when its fix would:
