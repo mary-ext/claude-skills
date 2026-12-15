@@ -19,16 +19,19 @@ the resulting diff as the review scope.
 
 ## Phase 2: Review from four angles
 
-When the diff is sizeable or spans independent areas, use the Agent tool to launch one agent per
-angle below, all four concurrently in a single message, and pass each agent the full diff so it has
-the complete context. For a small diff, work through the four angles yourself: each agent re-reads
-the code it needs, which costs more than it saves on a review that size.
+Use the Agent tool to run the review, launching at least one agent; between them, the agents cover
+all four angles below across the whole diff. How many to launch is your call. Each agent re-reads the
+code it needs, so split the work only where a share is sizeable enough to repay that start-up
+reading. A small diff needs one agent covering every angle. A larger one might use one per angle, or,
+when the diff spans independent areas, one per area covering every angle. Launch all agents in a
+single message so they run concurrently. Brief each one with the diff, or its slice of it, and the
+angle sections it owns, because that brief is all the context it starts with.
 
 Report each finding as `file`, `line`, a one-line `summary`, and the concrete cost
 — what is duplicated, wasted, or made harder to maintain. Naming the cost keeps findings actionable
 and makes false positives easy to spot in Phase 3.
 
-### Agent 1: Code Reuse Review
+### Code Reuse
 
 For each change:
 
@@ -41,7 +44,7 @@ For each change:
    manual path handling, custom environment checks, ad-hoc type guards, and similar patterns are
    common candidates.
 
-### Agent 2: Code Quality Review
+### Code Quality
 
 Review the same changes for hacky patterns:
 
@@ -66,7 +69,7 @@ Review the same changes for hacky patterns:
 9. **Dead code left behind**: a helper whose last caller the diff removed, a flag nothing reads, a
    branch made unreachable by the change
 
-### Agent 3: Efficiency Review
+### Efficiency
 
 Review the same changes for efficiency:
 
@@ -88,7 +91,7 @@ Review the same changes for efficiency:
 8. **Overly broad operations**: reading entire files when only a portion is needed, loading all
    items when filtering for one
 
-### Agent 4: Altitude Review
+### Altitude
 
 Review the same changes for altitude — whether each change is implemented at the right depth, or as
 a bandaid downstream of the real cause:
